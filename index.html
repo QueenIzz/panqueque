@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#15110E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Panqueque">
+<title>El Último Desayuno</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- loading / login -->
+<section id="arranque" class="pantalla activa">
+  <div class="letrero">
+    <div class="marca">PANQUEQUE</div>
+    <h1>El Último Desayuno</h1>
+  </div>
+  <div id="arranque-estado" class="estado-arranque">preparando…</div>
+  <button id="entrar" class="boton-grande" hidden>Entrar con Microsoft</button>
+  <div id="arranque-detalle" class="detalle-arranque"></div>
+</section>
+
+<!-- 1 · start: slots and sync -->
+<section id="inicio" class="pantalla">
+  <div class="letrero">
+    <div class="marca">PANQUEQUE</div>
+    <h1>El Último Desayuno</h1>
+  </div>
+  <div id="ranuras" class="ranuras"></div>
+  <div id="inicio-aviso" class="caja-aviso" hidden></div>
+  <div id="inicio-acciones" class="acciones" hidden>
+    <button id="continuar" class="boton-grande">continuar</button>
+    <button id="de-nuevo" class="boton-texto">empezar de nuevo</button>
+  </div>
+  <div id="nube" class="nube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path class="palomita" d="M9.5 13l2 2 3.5-4"/></svg><span id="nube-texto">OneDrive</span></div>
+</section>
+
+<!-- 2 · the story -->
+<section id="historia" class="pantalla">
+  <header class="cabecera">
+    <button id="salir" class="boton-salir" aria-label="Salir">‹</button>
+    <div id="lugar" class="lugar"></div>
+  </header>
+  <main id="pagina" class="pagina">
+    <div id="parrafos" class="parrafos"></div>
+    <section id="tarea" class="tarea" hidden>
+      <div id="tarea-titulo" class="tarea-titulo"></div>
+      <div id="tarea-cuerpo" class="tarea-cuerpo"></div>
+      <div id="tarea-ayuda" class="tarea-ayuda"></div>
+      <div id="tarea-opciones" class="tarea-opciones"></div>
+      <form id="tarea-form" class="tarea-form" autocomplete="off">
+        <label for="respuesta" class="oculto">Respuesta</label>
+        <input id="respuesta" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <button id="letra" type="button" class="boton-letra" hidden aria-label="primera letra">?</button>
+        <button type="submit" class="boton-listo">listo</button>
+      </form>
+      <div id="tarea-nota" class="tarea-nota"></div>
+    </section>
+    <div id="nota" class="nota" hidden></div>
+    <div id="seguir" class="seguir" hidden>toca para seguir</div>
+  </main>
+  <div class="barra-estado">
+    <span class="et">posición</span>
+    <span id="cuadros" class="cuadros"></span>
+    <span id="nivel" class="nivel"></span>
+    <span id="aviso" class="aviso"></span>
+  </div>
+  <nav class="barra" aria-label="Herramientas">
+    <button data-accion="palabras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg><span>palabras</span></button>
+    <button data-accion="ingles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18"/></svg><span>inglés</span></button>
+    <button data-accion="buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20"/></svg><span>buscar</span></button>
+    <button data-accion="libreta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M9 8h6M9 12h6"/></svg><span>libreta</span></button>
+    <button data-accion="sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>sonido</span></button>
+  </nav>
+</section>
+
+<!-- sheets: palabras, libreta, buscar, a word -->
+<div id="velo" class="velo" hidden></div>
+<section id="hoja" class="hoja" hidden aria-modal="true" role="dialog">
+  <div class="asa"></div>
+  <div class="hoja-cabeza">
+    <button id="hoja-atras" class="boton-salir" aria-label="Atrás" hidden>‹</button>
+    <h2 id="hoja-titulo"></h2>
+    <span id="hoja-extra" class="hoja-extra"></span>
+    <button id="hoja-cerrar" class="boton-cerrar" aria-label="Cerrar">×</button>
+  </div>
+  <div id="hoja-cuerpo" class="hoja-cuerpo"></div>
+</section>
+
+<!-- full-screen title, and «this game went on on the other device» -->
+<section id="cartel" class="cartel" hidden></section>
+<section id="otro" class="cartel" hidden>
+  <div class="otro-caja">
+    <div id="otro-titulo" class="otro-titulo"></div>
+    <div id="otro-donde" class="otro-donde"></div>
+    <button id="otro-cargar" class="boton-grande"></button>
+    <button id="otro-seguir" class="boton-borde"></button>
+    <div id="otro-nota" class="otro-nota"></div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
